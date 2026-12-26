@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff9fb">
+  <title>وقت الصلصال</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body { min-height: 100vh; min-height: 100dvh; background: #fff9fb; color: #4c3f48; }
+    main { width: min(100%, 560px); margin: 0 auto; padding: 14px 18px max(14px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
+    h1 { margin: 0 0 1px; color: #4a3d46; font-size: clamp(25px, 7vw, 34px); line-height: 1.25; font-weight: 800; letter-spacing: -.035em; }
+    .label { margin: 0; color: #705b66; font-size: 14px; line-height: 1.25; font-weight: 750; }
+    .section { display: flex; flex-direction: column; gap: 6px; }
+    .palette { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    button { font-family: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; cursor: pointer; }
+    .color {
+      min-width: 0; min-height: 42px; padding: 5px 4px; border: 1.5px solid #f0e6e9; border-radius: 14px; background: #fff; color: #5b4b54;
+      display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 700;
+    }
+    .color[aria-pressed="true"], .shape[aria-pressed="true"] { border-color: #e97b9a; background: #fff5f8; box-shadow: 0 0 0 2px #fde5eb; }
+    .swatch { flex: 0 0 18px; width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px #00000012; }
+    .board-wrap { overflow: hidden; border: 2px solid #f1dce3; border-radius: 22px; background: linear-gradient(155deg, #fffefe 0%, #fffafb 100%); box-shadow: 0 3px 0 #f5e9ed; }
+    canvas { display: block; width: 100%; height: auto; aspect-ratio: 1.16 / 1; touch-action: none; cursor: crosshair; }
+    .shapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .shape { min-width: 0; min-height: 54px; padding: 3px 2px; border: 1.5px solid #f0e6e9; border-radius: 14px; background: #fff; color: #806978; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; font-weight: 700; }
+    .shape svg { display: block; width: 23px; height: 23px; }
+    .shape[aria-pressed="true"] { color: #d9557c; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .action { min-height: 50px; padding: 8px 12px; border: 0; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 800; }
+    .clear { color: #685862; background: #f6eff2; }
+    .new-color { color: #fff; background: #e9698b; box-shadow: 0 3px 0 #d95176; }
+    .action-dot { width: 15px; height: 15px; border: 2px solid #ffffffcc; border-radius: 50%; }
+    button:focus-visible, canvas:focus-visible { outline: 3px solid #9b83df; outline-offset: 2px; }
+    button:active { transform: translateY(1px); }
+    @media (max-width: 360px) {
+      main { padding-inline: 14px; gap: 8px; }
+      .palette { gap: 5px; }
+      .color { gap: 5px; font-size: 12px; }
+      .shape { min-height: 50px; font-size: 11px; }
+    }
+    @media (min-width: 768px) { main { gap: 14px; padding-block: 22px; } .palette { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>وقت الصلصال</h1>
+    <section class="section" aria-label="ألوان الصلصال">
+      <h2 class="label">الألوان</h2>
+      <div class="palette" id="palette">
+        <button class="color" type="button" data-color="#f07192" aria-pressed="true"><span class="swatch" style="background:#f07192"></span><span>وردي</span></button>
+        <button class="color" type="button" data-color="#f7be42" aria-pressed="false"><span class="swatch" style="background:#f7be42"></span><span>أصفر</span></button>
+        <button class="color" type="button" data-color="#52b7e9" aria-pressed="false"><span class="swatch" style="background:#52b7e9"></span><span>أزرق</span></button>
+        <button class="color" type="button" data-color="#61bd83" aria-pressed="false"><span class="swatch" style="background:#61bd83"></span><span>أخضر</span></button>
+        <button class="color" type="button" data-color="#9b83df" aria-pressed="false"><span class="swatch" style="background:#9b83df"></span><span>بنفسجي</span></button>
+        <button class="color" type="button" data-color="#f18a58" aria-pressed="false"><span class="swatch" style="background:#f18a58"></span><span>برتقالي</span></button>
+      </div>
+    </section>
+    <div class="board-wrap"><canvas id="board" aria-label="لوح التلوين"></canvas></div>
+    <section class="section" aria-label="أشكال جاهزة">
+      <h2 class="label">شكل جاهز</h2>
+      <div class="shapes" id="shapes">
+        <button class="shape" type="button" data-shape="star" aria-pressed="true"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m18 3 4.5 9.3 10.2 1.5-7.4 7.2 1.8 10.1L18 26.3 8.9 31.1l1.8-10.1-7.4-7.2 10.2-1.5L18 3Z"/></svg><span>نجمة</span></button>
+        <button class="shape" type="button" data-shape="heart" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 31S4 22.8 4 13.4C4 5.7 13.4 3.8 18 11c4.6-7.2 14-5.3 14 2.4C32 22.8 18 31 18 31Z"/></svg><span>قلب</span></button>
+        <button class="shape" type="button" data-shape="flower" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><g><ellipse cx="18" cy="8" rx="5" ry="7"/><ellipse cx="18" cy="28" rx="5" ry="7"/><ellipse cx="8" cy="18" rx="7" ry="5"/><ellipse cx="28" cy="18" rx="7" ry="5"/><circle cx="18" cy="18" r="5"/></g></svg><span>وردة</span></button>
+        <button class="shape" type="button" data-shape="fish" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><g><ellipse cx="16" cy="18" rx="12" ry="8"/><path d="m26 18 8-7v14l-8-7Z"/><circle cx="10" cy="16" r=".8" fill="currentColor"/></g></svg><span>سمكة</span></button>
+      </div>
+    </section>
+    <div class="actions">
+      <button class="action clear" type="button" id="clear">امسح</button>
+      <button class="action new-color" type="button" id="next-color"><span class="action-dot" id="action-dot" aria-hidden="true"></span>لون جديد</button>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const palette = [...document.querySelectorAll('.color')];
+      const shapeButtons = [...document.querySelectorAll('.shape')];
+      const canvas = document.getElementById('board');
+      const ctx = canvas.getContext('2d');
+      const colors = palette.map(button => button.dataset.color);
+      let colorIndex = 0;
+      let shape = 'star';
+      let strokes = [];
+      let active = null;
+
+      function drawShape(kind, width, height) {
+        const cx = width / 2, cy = height / 2, unit = Math.min(width, height);
+        ctx.save(); ctx.strokeStyle = '#554751'; ctx.lineWidth = Math.max(2.4, unit * .009); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+        if (kind === 'star') {
+          const outer = unit * .37, inner = outer * .46; ctx.beginPath();
+          for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 === 0 ? outer : inner, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+          ctx.closePath(); ctx.stroke();
+        } else if (kind === 'heart') {
+          const half = unit * .36, top = cy - unit * .28, bottom = cy + unit * .34; ctx.beginPath(); ctx.moveTo(cx, bottom);
+          ctx.bezierCurveTo(cx - half * .25, cy + unit * .17, cx - half, cy - unit * .01, cx - half, top + unit * .13);
+          ctx.bezierCurveTo(cx - half, top - unit * .09, cx - half * .48, top - unit * .12, cx, top + unit * .08);
+          ctx.bezierCurveTo(cx + half * .48, top - unit * .12, cx + half, top - unit * .09, cx + half, top + unit * .13);
+          ctx.bezierCurveTo(cx + half, cy - unit * .01, cx + half * .25, cy + unit * .17, cx, bottom); ctx.stroke();
+        } else if (kind === 'flower') {
+          const ring = unit * .20, petal = unit * .19;
+          for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + i * Math.PI / 3; ctx.beginPath(); ctx.ellipse(cx + Math.cos(a) * ring, cy + Math.sin(a) * ring, petal * .68, petal, a, 0, Math.PI * 2); ctx.stroke(); }
+          ctx.beginPath(); ctx.arc(cx, cy, unit * .13, 0, Math.PI * 2); ctx.stroke();
+        } else {
+          const bodyW = unit * .60, bodyH = unit * .38, bodyX = cx - unit * .04; ctx.beginPath(); ctx.ellipse(bodyX, cy, bodyW / 2, bodyH / 2, 0, 0, Math.PI * 2); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(bodyX + bodyW * .44, cy); ctx.lineTo(bodyX + bodyW * .76, cy - unit * .22); ctx.lineTo(bodyX + bodyW * .76, cy + unit * .22); ctx.closePath(); ctx.stroke();
+          ctx.beginPath(); ctx.arc(bodyX - bodyW * .25, cy - unit * .025, unit * .018, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawStroke(stroke, width, height) {
+        if (!stroke.points.length) return; const size = Math.max(14, Math.min(width, height) * .064);
+        ctx.save(); ctx.strokeStyle = stroke.color; ctx.fillStyle = stroke.color; ctx.lineWidth = size; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        if (stroke.points.length === 1) { const p = stroke.points[0]; ctx.beginPath(); ctx.arc(p.x * width, p.y * height, size / 2, 0, Math.PI * 2); ctx.fill(); }
+        else { ctx.beginPath(); ctx.moveTo(stroke.points[0].x * width, stroke.points[0].y * height); for (let i = 1; i < stroke.points.length; i++) ctx.lineTo(stroke.points[i].x * width, stroke.points[i].y * height); ctx.stroke(); }
+        ctx.restore();
+      }
+
+      function redraw() {
+        const rect = canvas.getBoundingClientRect(); if (!rect.width || !rect.height) return;
+        const scale = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.round(rect.width * scale); canvas.height = Math.round(rect.height * scale); ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.clearRect(0, 0, rect.width, rect.height);
+        drawShape(shape, rect.width, rect.height); strokes.forEach(stroke => drawStroke(stroke, rect.width, rect.height));
+      }
+
+      const observer = new ResizeObserver(redraw); observer.observe(canvas); window.addEventListener('resize', redraw); redraw();
+      palette.forEach((button, index) => button.addEventListener('click', () => { colorIndex = index; palette.forEach((entry, i) => entry.setAttribute('aria-pressed', String(i === index))); document.getElementById('action-dot').style.backgroundColor = colors[index]; }));
+      shapeButtons.forEach(button => button.addEventListener('click', () => { shape = button.dataset.shape; shapeButtons.forEach(entry => entry.setAttribute('aria-pressed', String(entry === button))); redraw(); }));
+      document.getElementById('next-color').addEventListener('click', () => palette[(colorIndex + 1) % colors.length].click());
+      document.getElementById('clear').addEventListener('click', () => { strokes = []; redraw(); });
+
+      function point(event) { const r = canvas.getBoundingClientRect(); return { x: Math.max(0, Math.min(1, (event.clientX - r.left) / r.width)), y: Math.max(0, Math.min(1, (event.clientY - r.top) / r.height)) }; }
+      function segment(from, to, color) { const r = canvas.getBoundingClientRect(), scale = Math.min(window.devicePixelRatio || 1, 2); ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = Math.max(14, Math.min(r.width, r.height) * .064); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(from.x * r.width, from.y * r.height); ctx.lineTo(to.x * r.width, to.y * r.height); ctx.stroke(); }
+      canvas.addEventListener('pointerdown', event => { event.preventDefault(); canvas.setPointerCapture(event.pointerId); const p = point(event); active = { color: colors[colorIndex], points: [p] }; segment(p, p, active.color); });
+      canvas.addEventListener('pointermove', event => { if (!active) return; event.preventDefault(); const p = point(event), last = active.points[active.points.length - 1]; active.points.push(p); segment(last, p, active.color); });
+      function finish() { if (active) { strokes.push(active); active = null; redraw(); } }
+      canvas.addEventListener('pointerup', finish); canvas.addEventListener('pointercancel', finish); canvas.addEventListener('lostpointercapture', finish);
+      document.getElementById('action-dot').style.backgroundColor = colors[0];
+    })();
+  </script>
+</body>
+</html>
