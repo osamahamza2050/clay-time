@@ -26,7 +26,7 @@
     canvas { display: block; width: 100%; height: auto; aspect-ratio: 1.16 / 1; touch-action: none; cursor: crosshair; }
     .shapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
     .shape { min-width: 0; min-height: 54px; padding: 3px 2px; border: 1.5px solid #f0e6e9; border-radius: 14px; background: #fff; color: #806978; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; font-weight: 700; }
-    .shape svg { display: block; width: 23px; height: 23px; }
+    .shape svg { display: block; width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
     .shape[aria-pressed="true"] { color: #d9557c; }
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .action { min-height: 50px; padding: 8px 12px; border: 0; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 800; }
@@ -99,9 +99,9 @@
           ctx.bezierCurveTo(cx + half * .48, top - unit * .12, cx + half, top - unit * .09, cx + half, top + unit * .13);
           ctx.bezierCurveTo(cx + half, cy - unit * .01, cx + half * .25, cy + unit * .17, cx, bottom); ctx.stroke();
         } else if (kind === 'flower') {
-          const ring = unit * .20, petal = unit * .19;
-          for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + i * Math.PI / 3; ctx.beginPath(); ctx.ellipse(cx + Math.cos(a) * ring, cy + Math.sin(a) * ring, petal * .68, petal, a, 0, Math.PI * 2); ctx.stroke(); }
-          ctx.beginPath(); ctx.arc(cx, cy, unit * .13, 0, Math.PI * 2); ctx.stroke();
+          const ring = unit * .20, radial = unit * .12, wide = unit * .09;
+          for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + i * Math.PI / 3; ctx.beginPath(); ctx.ellipse(cx + Math.cos(a) * ring, cy + Math.sin(a) * ring, radial, wide, a, 0, Math.PI * 2); ctx.stroke(); }
+          ctx.beginPath(); ctx.arc(cx, cy, unit * .06, 0, Math.PI * 2); ctx.stroke();
         } else {
           const bodyW = unit * .60, bodyH = unit * .38, bodyX = cx - unit * .04; ctx.beginPath(); ctx.ellipse(bodyX, cy, bodyW / 2, bodyH / 2, 0, 0, Math.PI * 2); ctx.stroke();
           ctx.beginPath(); ctx.moveTo(bodyX + bodyW * .44, cy); ctx.lineTo(bodyX + bodyW * .76, cy - unit * .22); ctx.lineTo(bodyX + bodyW * .76, cy + unit * .22); ctx.closePath(); ctx.stroke();
