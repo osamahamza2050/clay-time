@@ -1,143 +1,181 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fff9fb">
-  <title>وقت الصلصال</title>
-  <style>
-    :root { color-scheme: light; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; }
-    body { min-height: 100vh; min-height: 100dvh; background: #fff9fb; color: #4c3f48; }
-    main { width: min(100%, 560px); margin: 0 auto; padding: 14px 18px max(14px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 10px; }
-    h1 { margin: 0 0 1px; color: #4a3d46; font-size: clamp(25px, 7vw, 34px); line-height: 1.25; font-weight: 800; letter-spacing: -.035em; }
-    .label { margin: 0; color: #705b66; font-size: 14px; line-height: 1.25; font-weight: 750; }
-    .section { display: flex; flex-direction: column; gap: 6px; }
-    .palette { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-    button { font-family: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation; cursor: pointer; }
-    .color {
-      min-width: 0; min-height: 42px; padding: 5px 4px; border: 1.5px solid #f0e6e9; border-radius: 14px; background: #fff; color: #5b4b54;
-      display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 700;
-    }
-    .color[aria-pressed="true"], .shape[aria-pressed="true"] { border-color: #e97b9a; background: #fff5f8; box-shadow: 0 0 0 2px #fde5eb; }
-    .swatch { flex: 0 0 18px; width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px #00000012; }
-    .board-wrap { overflow: hidden; border: 2px solid #f1dce3; border-radius: 22px; background: linear-gradient(155deg, #fffefe 0%, #fffafb 100%); box-shadow: 0 3px 0 #f5e9ed; }
-    canvas { display: block; width: 100%; height: auto; aspect-ratio: 1.16 / 1; touch-action: none; cursor: crosshair; }
-    .shapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-    .shape { min-width: 0; min-height: 54px; padding: 3px 2px; border: 1.5px solid #f0e6e9; border-radius: 14px; background: #fff; color: #806978; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 12px; font-weight: 700; }
-    .shape svg { display: block; width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
-    .shape[aria-pressed="true"] { color: #d9557c; }
-    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .action { min-height: 50px; padding: 8px 12px; border: 0; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 15px; font-weight: 800; }
-    .clear { color: #685862; background: #f6eff2; }
-    .new-color { color: #fff; background: #e9698b; box-shadow: 0 3px 0 #d95176; }
-    .action-dot { width: 15px; height: 15px; border: 2px solid #ffffffcc; border-radius: 50%; }
-    button:focus-visible, canvas:focus-visible { outline: 3px solid #9b83df; outline-offset: 2px; }
-    button:active { transform: translateY(1px); }
-    @media (max-width: 360px) {
-      main { padding-inline: 14px; gap: 8px; }
-      .palette { gap: 5px; }
-      .color { gap: 5px; font-size: 12px; }
-      .shape { min-height: 50px; font-size: 11px; }
-    }
-    @media (min-width: 768px) { main { gap: 14px; padding-block: 22px; } .palette { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff4f7">
+<title>صلصال</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#58434a;background:#fff4f7}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{height:100vh;height:100dvh;background:radial-gradient(ellipse at 50% -10%,#fff 0,#fff7f8 54%,#ffedf2 100%);-webkit-tap-highlight-color:transparent}
+main{width:min(100%,540px);height:100%;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;gap:7px}
+header{height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:space-between;padding:0 2px}
+h1{margin:0;font-size:23px;line-height:1;font-weight:850;letter-spacing:-.04em;color:#654754}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .12s ease,box-shadow .15s ease,background .15s ease}
+button:active{transform:scale(.95)}
+.new{height:40px;min-width:88px;padding:0 14px;border-radius:16px;background:linear-gradient(180deg,#f57b9d,#e9517c);color:#fff;box-shadow:0 4px 0 #d64470,0 7px 12px #e2769330;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:800}
+.new svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.palette{height:46px;flex:0 0 46px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.color{min-width:0;height:46px;border-radius:16px;background:#fff;border:2px solid #f4e5e8;display:grid;place-items:center;box-shadow:0 2px 5px #704e5610}
+.color[aria-pressed="true"]{border-color:#ec7a99;box-shadow:0 0 0 2px #ffdce6,0 3px 8px #cc71872a}
+.swatch{width:27px;height:27px;border-radius:50%;border:1px solid #00000010;box-shadow:inset 0 2px 2px #ffffff96,inset 0 -3px 5px #00000015,0 2px 2px #744a5018}
+.tools{height:54px;flex:0 0 54px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tool{border:1.5px solid #f0dfe4;border-radius:17px;background:linear-gradient(180deg,#fff,#fff9fa);box-shadow:0 3px 0 #f1e2e5;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:800;color:#71565f}
+.tool svg{width:28px;height:28px;flex:0 0 28px;overflow:visible}
+.tool[aria-pressed="true"]{background:linear-gradient(180deg,#fff7fa,#ffe8ef);border-color:#ed8da7;box-shadow:0 3px 0 #f3c2cf,0 0 0 1px #ffdce5;color:#a74263}
+.stamps{height:41px;flex:0 0 41px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.stamp{height:41px;border-radius:15px;border:1.5px solid #f1e1e5;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;color:#85636e;font-size:13px;font-weight:750;box-shadow:0 2px 0 #f4e8eb}
+.stamp svg{width:22px;height:22px;fill:#e87a99;stroke:#b84e70;stroke-width:1.2;stroke-linejoin:round}
+.stamp[aria-pressed="true"]{border-color:#ed8da7;background:#fff2f6;box-shadow:0 2px 0 #f1c7d1,0 0 0 1px #ffe0e8}
+.tray-wrap{width:min(100%,50dvh,520px);aspect-ratio:1;flex:0 1 auto;min-height:210px;max-height:calc(100% - 242px);align-self:center;position:relative;touch-action:none;filter:drop-shadow(0 7px 10px #79525c20)}
+#tray{display:block;width:100%;height:100%;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none}
+#pieces{pointer-events:none}
+#cutLine{pointer-events:none;stroke-linecap:round;stroke-linejoin:round}
+@media(max-height:700px){main{gap:5px;padding-top:6px;padding-bottom:6px}.tray-wrap{width:min(100%,43dvh,520px);min-height:190px;max-height:calc(100% - 225px)}header{height:31px;flex-basis:31px}h1{font-size:21px}.palette,.color{height:42px;flex-basis:42px}.tools{height:49px;flex-basis:49px}.stamps,.stamp{height:37px;flex-basis:37px}}
+@media(min-width:700px){main{padding-left:20px;padding-right:20px;gap:9px}.tray-wrap{width:min(100%,52dvh,460px);max-height:calc(100% - 255px)}}
+</style>
 </head>
 <body>
-  <main>
-    <h1>وقت الصلصال</h1>
-    <section class="section" aria-label="ألوان الصلصال">
-      <h2 class="label">الألوان</h2>
-      <div class="palette" id="palette">
-        <button class="color" type="button" data-color="#f07192" aria-pressed="true"><span class="swatch" style="background:#f07192"></span><span>وردي</span></button>
-        <button class="color" type="button" data-color="#f7be42" aria-pressed="false"><span class="swatch" style="background:#f7be42"></span><span>أصفر</span></button>
-        <button class="color" type="button" data-color="#52b7e9" aria-pressed="false"><span class="swatch" style="background:#52b7e9"></span><span>أزرق</span></button>
-        <button class="color" type="button" data-color="#61bd83" aria-pressed="false"><span class="swatch" style="background:#61bd83"></span><span>أخضر</span></button>
-        <button class="color" type="button" data-color="#9b83df" aria-pressed="false"><span class="swatch" style="background:#9b83df"></span><span>بنفسجي</span></button>
-        <button class="color" type="button" data-color="#f18a58" aria-pressed="false"><span class="swatch" style="background:#f18a58"></span><span>برتقالي</span></button>
-      </div>
-    </section>
-    <div class="board-wrap"><canvas id="board" aria-label="لوح التلوين"></canvas></div>
-    <section class="section" aria-label="أشكال جاهزة">
-      <h2 class="label">شكل جاهز</h2>
-      <div class="shapes" id="shapes">
-        <button class="shape" type="button" data-shape="star" aria-pressed="true"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="m18 3 4.5 9.3 10.2 1.5-7.4 7.2 1.8 10.1L18 26.3 8.9 31.1l1.8-10.1-7.4-7.2 10.2-1.5L18 3Z"/></svg><span>نجمة</span></button>
-        <button class="shape" type="button" data-shape="heart" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 31S4 22.8 4 13.4C4 5.7 13.4 3.8 18 11c4.6-7.2 14-5.3 14 2.4C32 22.8 18 31 18 31Z"/></svg><span>قلب</span></button>
-        <button class="shape" type="button" data-shape="flower" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><g><ellipse cx="18" cy="8" rx="5" ry="7"/><ellipse cx="18" cy="28" rx="5" ry="7"/><ellipse cx="8" cy="18" rx="7" ry="5"/><ellipse cx="28" cy="18" rx="7" ry="5"/><circle cx="18" cy="18" r="5"/></g></svg><span>وردة</span></button>
-        <button class="shape" type="button" data-shape="fish" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><g><ellipse cx="16" cy="18" rx="12" ry="8"/><path d="m26 18 8-7v14l-8-7Z"/><circle cx="10" cy="16" r=".8" fill="currentColor"/></g></svg><span>سمكة</span></button>
-      </div>
-    </section>
-    <div class="actions">
-      <button class="action clear" type="button" id="clear">امسح</button>
-      <button class="action new-color" type="button" id="next-color"><span class="action-dot" id="action-dot" aria-hidden="true"></span>لون جديد</button>
-    </div>
-  </main>
-  <script>
-    (() => {
-      const palette = [...document.querySelectorAll('.color')];
-      const shapeButtons = [...document.querySelectorAll('.shape')];
-      const canvas = document.getElementById('board');
-      const ctx = canvas.getContext('2d');
-      const colors = palette.map(button => button.dataset.color);
-      let colorIndex = 0;
-      let shape = 'star';
-      let strokes = [];
-      let active = null;
-
-      function drawShape(kind, width, height) {
-        const cx = width / 2, cy = height / 2, unit = Math.min(width, height);
-        ctx.save(); ctx.strokeStyle = '#554751'; ctx.lineWidth = Math.max(2.4, unit * .009); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-        if (kind === 'star') {
-          const outer = unit * .37, inner = outer * .46; ctx.beginPath();
-          for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 === 0 ? outer : inner, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
-          ctx.closePath(); ctx.stroke();
-        } else if (kind === 'heart') {
-          const half = unit * .36, top = cy - unit * .28, bottom = cy + unit * .34; ctx.beginPath(); ctx.moveTo(cx, bottom);
-          ctx.bezierCurveTo(cx - half * .25, cy + unit * .17, cx - half, cy - unit * .01, cx - half, top + unit * .13);
-          ctx.bezierCurveTo(cx - half, top - unit * .09, cx - half * .48, top - unit * .12, cx, top + unit * .08);
-          ctx.bezierCurveTo(cx + half * .48, top - unit * .12, cx + half, top - unit * .09, cx + half, top + unit * .13);
-          ctx.bezierCurveTo(cx + half, cy - unit * .01, cx + half * .25, cy + unit * .17, cx, bottom); ctx.stroke();
-        } else if (kind === 'flower') {
-          const ring = unit * .20, radial = unit * .12, wide = unit * .09;
-          for (let i = 0; i < 6; i++) { const a = -Math.PI / 2 + i * Math.PI / 3; ctx.beginPath(); ctx.ellipse(cx + Math.cos(a) * ring, cy + Math.sin(a) * ring, radial, wide, a, 0, Math.PI * 2); ctx.stroke(); }
-          ctx.beginPath(); ctx.arc(cx, cy, unit * .06, 0, Math.PI * 2); ctx.stroke();
-        } else {
-          const bodyW = unit * .60, bodyH = unit * .38, bodyX = cx - unit * .04; ctx.beginPath(); ctx.ellipse(bodyX, cy, bodyW / 2, bodyH / 2, 0, 0, Math.PI * 2); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(bodyX + bodyW * .44, cy); ctx.lineTo(bodyX + bodyW * .76, cy - unit * .22); ctx.lineTo(bodyX + bodyW * .76, cy + unit * .22); ctx.closePath(); ctx.stroke();
-          ctx.beginPath(); ctx.arc(bodyX - bodyW * .25, cy - unit * .025, unit * .018, 0, Math.PI * 2); ctx.stroke();
-        }
-        ctx.restore();
-      }
-
-      function drawStroke(stroke, width, height) {
-        if (!stroke.points.length) return; const size = Math.max(14, Math.min(width, height) * .064);
-        ctx.save(); ctx.strokeStyle = stroke.color; ctx.fillStyle = stroke.color; ctx.lineWidth = size; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-        if (stroke.points.length === 1) { const p = stroke.points[0]; ctx.beginPath(); ctx.arc(p.x * width, p.y * height, size / 2, 0, Math.PI * 2); ctx.fill(); }
-        else { ctx.beginPath(); ctx.moveTo(stroke.points[0].x * width, stroke.points[0].y * height); for (let i = 1; i < stroke.points.length; i++) ctx.lineTo(stroke.points[i].x * width, stroke.points[i].y * height); ctx.stroke(); }
-        ctx.restore();
-      }
-
-      function redraw() {
-        const rect = canvas.getBoundingClientRect(); if (!rect.width || !rect.height) return;
-        const scale = Math.min(window.devicePixelRatio || 1, 2); canvas.width = Math.round(rect.width * scale); canvas.height = Math.round(rect.height * scale); ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.clearRect(0, 0, rect.width, rect.height);
-        drawShape(shape, rect.width, rect.height); strokes.forEach(stroke => drawStroke(stroke, rect.width, rect.height));
-      }
-
-      const observer = new ResizeObserver(redraw); observer.observe(canvas); window.addEventListener('resize', redraw); redraw();
-      palette.forEach((button, index) => button.addEventListener('click', () => { colorIndex = index; palette.forEach((entry, i) => entry.setAttribute('aria-pressed', String(i === index))); document.getElementById('action-dot').style.backgroundColor = colors[index]; }));
-      shapeButtons.forEach(button => button.addEventListener('click', () => { shape = button.dataset.shape; shapeButtons.forEach(entry => entry.setAttribute('aria-pressed', String(entry === button))); redraw(); }));
-      document.getElementById('next-color').addEventListener('click', () => palette[(colorIndex + 1) % colors.length].click());
-      document.getElementById('clear').addEventListener('click', () => { strokes = []; redraw(); });
-
-      function point(event) { const r = canvas.getBoundingClientRect(); return { x: Math.max(0, Math.min(1, (event.clientX - r.left) / r.width)), y: Math.max(0, Math.min(1, (event.clientY - r.top) / r.height)) }; }
-      function segment(from, to, color) { const r = canvas.getBoundingClientRect(), scale = Math.min(window.devicePixelRatio || 1, 2); ctx.setTransform(scale, 0, 0, scale, 0, 0); ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = Math.max(14, Math.min(r.width, r.height) * .064); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(from.x * r.width, from.y * r.height); ctx.lineTo(to.x * r.width, to.y * r.height); ctx.stroke(); }
-      canvas.addEventListener('pointerdown', event => { event.preventDefault(); canvas.setPointerCapture(event.pointerId); const p = point(event); active = { color: colors[colorIndex], points: [p] }; segment(p, p, active.color); });
-      canvas.addEventListener('pointermove', event => { if (!active) return; event.preventDefault(); const p = point(event), last = active.points[active.points.length - 1]; active.points.push(p); segment(last, p, active.color); });
-      function finish() { if (active) { strokes.push(active); active = null; redraw(); } }
-      canvas.addEventListener('pointerup', finish); canvas.addEventListener('pointercancel', finish); canvas.addEventListener('lostpointercapture', finish);
-      document.getElementById('action-dot').style.backgroundColor = colors[0];
-    })();
-  </script>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="icon-roll" viewBox="0 0 44 44"><path d="M6 18v8m32-8v8M8 22h28" fill="none" stroke="#8a5a4c" stroke-width="3" stroke-linecap="round"/><rect x="11" y="13" width="22" height="18" rx="7" fill="#ffce77" stroke="#c7853f" stroke-width="2"/><path d="M14 17c4-3 12-3 16 0" fill="none" stroke="#fff1c9" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="icon-knife" viewBox="0 0 44 44"><path d="M8 32 30 10c2-2 5-1 5 2L19 34c-3 3-8 2-11-2Z" fill="#c9ebf5" stroke="#638ba0" stroke-width="2" stroke-linejoin="round"/><path d="m8 32 9 3" stroke="#7d4e53" stroke-width="4" stroke-linecap="round"/><path d="m23 18 7 7" stroke="#fff" stroke-width="2" opacity=".8"/></symbol>
+<symbol id="icon-finger" viewBox="0 0 44 44"><path d="M15 22V11a3.5 3.5 0 0 1 7 0v9-5a3.3 3.3 0 0 1 6.6 0v5-3a3.2 3.2 0 0 1 6.4 0v10c0 8-5 12-12 12h-1c-4 0-7-2-9-5l-5-7a3.5 3.5 0 0 1 5-5l3 3Z" fill="#ffd9c4" stroke="#bd796b" stroke-width="2" stroke-linejoin="round"/><path d="M18 26c4-2 9-2 13 0" fill="none" stroke="#f09d8d" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="icon-stamp" viewBox="0 0 44 44"><path d="M22 5 26 15l11 1-8 7 2.5 11L22 28l-9.5 6L15 23l-8-7 11-1Z" fill="#ffd76b" stroke="#b9832f" stroke-width="2" stroke-linejoin="round"/><path d="M18 29v6h8v-6" fill="#bc7e87" stroke="#98626b" stroke-width="2"/><rect x="16" y="35" width="12" height="4" rx="2" fill="#e89cab" stroke="#b76d7d" stroke-width="1.5"/></symbol>
+<symbol id="icon-new" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<linearGradient id="dish" x1=".15" y1=".08" x2=".82" y2=".95"><stop stop-color="#fff9f2"/><stop offset=".54" stop-color="#f8e9dd"/><stop offset="1" stop-color="#edcdb9"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff8f2"/><stop offset=".52" stop-color="#f2d8c8"/><stop offset="1" stop-color="#e4bdad"/></linearGradient>
+<linearGradient id="clay-pink" x1=".2" y1=".05" x2=".75" y2=".95"><stop stop-color="#ffcfde"/><stop offset=".28" stop-color="#ff91b1"/><stop offset=".7" stop-color="#f05f8b"/><stop offset="1" stop-color="#bd3568"/></linearGradient>
+<linearGradient id="clay-yellow" x1=".2" y1=".05" x2=".8" y2=".95"><stop stop-color="#fff6c7"/><stop offset=".3" stop-color="#ffdf70"/><stop offset=".72" stop-color="#ffc246"/><stop offset="1" stop-color="#d9871e"/></linearGradient>
+<linearGradient id="clay-blue" x1=".15" y1=".05" x2=".8" y2=".95"><stop stop-color="#d6f8ff"/><stop offset=".28" stop-color="#8be1f4"/><stop offset=".72" stop-color="#48b7dc"/><stop offset="1" stop-color="#287ba7"/></linearGradient>
+<linearGradient id="clay-green" x1=".15" y1=".05" x2=".8" y2=".95"><stop stop-color="#e2ffdc"/><stop offset=".3" stop-color="#9be28b"/><stop offset=".72" stop-color="#63c77d"/><stop offset="1" stop-color="#398358"/></linearGradient>
+<linearGradient id="clay-purple" x1=".15" y1=".05" x2=".8" y2=".95"><stop stop-color="#f6e6ff"/><stop offset=".3" stop-color="#d3aaff"/><stop offset=".72" stop-color="#a478e4"/><stop offset="1" stop-color="#6845a9"/></linearGradient>
+<linearGradient id="clay-orange" x1=".15" y1=".05" x2=".8" y2=".95"><stop stop-color="#fff0d6"/><stop offset=".3" stop-color="#ffc17d"/><stop offset=".72" stop-color="#ff9752"/><stop offset="1" stop-color="#ca5c2e"/></linearGradient>
+<radialGradient id="shine" cx=".3" cy=".12" r=".9"><stop stop-color="#fff" stop-opacity=".8"/><stop offset=".55" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="dent"><stop stop-color="#733b56" stop-opacity=".7"/><stop offset=".54" stop-color="#a94c70" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="shadow" x="-35%" y="-35%" width="180%" height="190%"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#704455" flood-opacity=".28"/></filter>
+</defs>
+</svg>
+<main>
+<header><h1>صلصال</h1><button class="new" id="new" type="button" aria-label="جديد"><svg aria-hidden="true"><use href="#icon-new"/></svg><span>جديد</span></button></header>
+<div class="palette" role="group" aria-label="الألوان">
+<button class="color" type="button" data-color="pink" aria-label="وردي" aria-pressed="true"><i class="swatch" style="background:#f46d96"></i></button>
+<button class="color" type="button" data-color="yellow" aria-label="أصفر" aria-pressed="false"><i class="swatch" style="background:#ffc648"></i></button>
+<button class="color" type="button" data-color="blue" aria-label="أزرق" aria-pressed="false"><i class="swatch" style="background:#52c3e3"></i></button>
+<button class="color" type="button" data-color="green" aria-label="أخضر" aria-pressed="false"><i class="swatch" style="background:#6bc77b"></i></button>
+<button class="color" type="button" data-color="purple" aria-label="بنفسجي" aria-pressed="false"><i class="swatch" style="background:#a77be0"></i></button>
+<button class="color" type="button" data-color="orange" aria-label="برتقالي" aria-pressed="false"><i class="swatch" style="background:#fb9857"></i></button>
+</div>
+<div class="tools" role="group" aria-label="الأدوات">
+<button class="tool" type="button" data-tool="roll" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-roll"/></svg><span>فرد</span></button>
+<button class="tool" type="button" data-tool="cut" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-knife"/></svg><span>قطع</span></button>
+<button class="tool" type="button" data-tool="press" aria-pressed="true"><svg aria-hidden="true"><use href="#icon-finger"/></svg><span>ضغط</span></button>
+<button class="tool" type="button" data-tool="stamp" aria-pressed="false"><svg aria-hidden="true"><use href="#icon-stamp"/></svg><span>ختم</span></button>
+</div>
+<div class="stamps" role="group" aria-label="الأختام">
+<button class="stamp" type="button" data-stamp="star" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 3.8 8 8.8 1-6.5 6 1.8 8.7-7.9-4.4-7.8 4.4 1.5-8.7-6.4-6 8.8-1Z"/></svg><span>نجمة</span></button>
+<button class="stamp" type="button" data-stamp="heart" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27S4 19 4 11c0-6 8-8 12-2 4-6 12-4 12 2 0 8-12 16-12 16Z"/></svg><span>قلب</span></button>
+<button class="stamp" type="button" data-stamp="flower" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><g><ellipse cx="16" cy="7" rx="4" ry="6"/><ellipse cx="16" cy="25" rx="4" ry="6"/><ellipse cx="7" cy="16" rx="6" ry="4"/><ellipse cx="25" cy="16" rx="6" ry="4"/><circle cx="16" cy="16" r="4" fill="#ffd467" stroke="#bf8a38"/></g></svg><span>زهرة</span></button>
+</div>
+<div class="tray-wrap" id="trayWrap">
+<svg id="tray" viewBox="0 0 360 360" role="img" aria-label="طبق الصلصال">
+<ellipse cx="180" cy="185" rx="173" ry="169" fill="url(#rim)" stroke="#d9b5a4" stroke-width="2"/>
+<ellipse cx="180" cy="178" rx="160" ry="156" fill="url(#dish)" stroke="#fffaf7" stroke-width="3"/>
+<ellipse cx="180" cy="178" rx="147" ry="143" fill="none" stroke="#e7cbbb" stroke-width="2" opacity=".7"/>
+<ellipse cx="180" cy="178" rx="139" ry="135" fill="none" stroke="#fffaf2" stroke-width="2" opacity=".9"/>
+<path d="M76 105c23-31 57-49 94-51" fill="none" stroke="#fff" stroke-width="7" opacity=".4" stroke-linecap="round"/>
+<circle cx="69" cy="180" r="2.2" fill="#d6b5a6" opacity=".35"/><circle cx="291" cy="180" r="2.2" fill="#d6b5a6" opacity=".35"/><circle cx="180" cy="42" r="2" fill="#fff" opacity=".8"/><circle cx="180" cy="315" r="2" fill="#d6b5a6" opacity=".35"/>
+<g id="pieces"></g>
+<path id="cutLine" d="" fill="none" stroke="#fff" stroke-width="0"/>
+</svg>
+</div>
+<div id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
+</main>
+<script>
+(() => {
+  const svg = document.getElementById('tray');
+  const piecesNode = document.getElementById('pieces');
+  const cutLine = document.getElementById('cutLine');
+  const colors = [...document.querySelectorAll('.color')];
+  const tools = [...document.querySelectorAll('.tool')];
+  const stamps = [...document.querySelectorAll('.stamp')];
+  let currentColor = 'pink';
+  let tool = 'press';
+  let stamp = 'star';
+  let selected = 1;
+  let nextId = 2;
+  let drag = null;
+  let blobs = [{id:1,x:180,y:177,rx:45,ry:37,color:'pink',phase:.3,angle:-.12,dimple:null,marks:[],piece:null}];
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const colorFill=(c)=>`url(#clay-${c})`;
+  function pos(e){const r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)*360/r.width,y:(e.clientY-r.top)*360/r.height}}
+  function localPoint(x,y,b){const a=-(b.angle||0),dx=x-b.x,dy=y-b.y;return{x:dx*Math.cos(a)-dy*Math.sin(a),y:dx*Math.sin(a)+dy*Math.cos(a)}}
+  function blobD(b){
+    const pts=[],n=16;
+    for(let i=0;i<n;i++){const a=i*Math.PI*2/n;const wave=1+.035*Math.sin(3*a+b.phase)+.018*Math.cos(5*a-b.phase*.7);pts.push({x:b.x+Math.cos(a)*b.rx*wave,y:b.y+Math.sin(a)*b.ry*wave})}
+    const mid=(p,q)=>({x:(p.x+q.x)/2,y:(p.y+q.y)/2});let d='M'+mid(pts[n-1],pts[0]).x+' '+mid(pts[n-1],pts[0]).y;
+    for(let i=0;i<n;i++){const m=mid(pts[i],pts[(i+1)%n]);d+=` Q ${pts[i].x} ${pts[i].y} ${m.x} ${m.y}`}
+    return d+' Z';
+  }
+  function halfD(b,side){const x=b.rx,y=b.ry;if(side==='left')return `M 0 ${-y} C ${-x*.55} ${-y*1.02} ${-x} ${-y*.78} ${-x} ${-y*.34} C ${-x*1.08} ${-y*.10} ${-x*1.08} ${y*.1} ${-x} ${y*.34} C ${-x} ${y*.77} ${-x*.55} ${y*1.02} 0 ${y} Z`;return `M 0 ${-y} C ${x*.55} ${-y*1.02} ${x} ${-y*.78} ${x} ${-y*.34} C ${x*1.08} ${-y*.1} ${x*1.08} ${y*.1} ${x} ${y*.34} C ${x} ${y*.77} ${x*.55} ${y*1.02} 0 ${y} Z`}
+  function shapePath(mark){if(mark==='star')return 'M 0 -1 L .23 -.28 L .98 -.24 L .40 .20 L .59 .96 L 0 .54 L -.59 .96 L -.4 .2 L -.98 -.24 L -.23 -.28 Z';if(mark==='heart')return 'M 0 .87 C -.18 .67 -.9 .16 -.9 -.38 C -.9 -.92 -.21 -1.02 0 -.48 C .21 -1.02 .9 -.92 .9 -.38 C .9 .16 .18 .67 0 .87 Z';return null}
+  function markSvg(m,x,y,s){if(m==='flower')return `<g transform="translate(${x} ${y}) scale(${s})" opacity=".7"><g fill="#733c58" fill-opacity=".42" stroke="#fff" stroke-opacity=".45" stroke-width=".08"><ellipse cx="0" cy="-.45" rx=".22" ry=".42"/><ellipse cx="0" cy="-.45" rx=".22" ry=".42" transform="rotate(60)"/><ellipse cx="0" cy="-.45" rx=".22" ry=".42" transform="rotate(120)"/><circle cx="0" cy="0" r=".2" fill="#d98858"/></g></g>`;const path=shapePath(m);return `<path d="${path}" transform="translate(${x} ${y}) scale(${s})" fill="#743d5c" fill-opacity=".38" stroke="#fff" stroke-opacity=".48" stroke-width="1.1" stroke-linejoin="round"/>`}
+  function renderBlob(b){
+    const deg=(b.angle||0)*180/Math.PI;
+    const transform=`rotate(${deg} ${b.x} ${b.y})`;
+    const d=b.piece?halfD(b,b.piece):blobD(b);
+    const hx=b.piece?b.x+(b.piece==='left'?-b.rx*.55:b.rx*.55):b.x-b.rx*.18;
+    const hy=b.y-b.ry*.42;
+    let out=`<g transform="${transform}" filter="url(#shadow)"><path d="${d}" fill="${colorFill(b.color)}" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.4"/>`;
+    out+=`<ellipse cx="${hx}" cy="${hy}" rx="${b.rx*(b.piece?.32:.62)}" ry="${b.ry*.37}" fill="url(#shine)" opacity=".76"/>`;
+    out+=`<path d="M ${b.x-b.rx*.58} ${b.y-b.ry*.48} Q ${b.x-b.rx*.35} ${b.y-b.ry*.9} ${b.x+b.rx*.02} ${b.y-b.ry*.79}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="${Math.max(1.5,b.ry*.065)}" stroke-linecap="round"/>`;
+    if(b.dimple){const dx=b.x+b.dimple.x*b.rx,dy=b.y+b.dimple.y*b.ry,r=Math.min(b.rx,b.ry)*.37;out+=`<ellipse cx="${dx}" cy="${dy}" rx="${r*1.18}" ry="${r*.77}" fill="url(#dent)" opacity=".72"/><path d="M ${dx-r*.65} ${dy-r*.32} Q ${dx} ${dy-r*.85} ${dx+r*.62} ${dy-r*.28}" fill="none" stroke="#fff" stroke-opacity=".52" stroke-width="2.2" stroke-linecap="round"/>`}
+    for(const m of b.marks){const x=b.x+m.x*b.rx,y=b.y+m.y*b.ry;out+=markSvg(m.kind,x,y,Math.min(b.rx,b.ry)*m.size)}
+    out+='</g>';return out;
+  }
+  function render(){piecesNode.innerHTML=blobs.map(renderBlob).join('');}
+  function hit(p){for(let i=blobs.length-1;i>=0;i--){const b=blobs[i],q=localPoint(p.x,p.y,b);if((q.x/b.rx)**2+(q.y/b.ry)**2<1.22)return b}return null}
+  function setTool(v){tool=v;tools.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.tool===v)));stamps.forEach(x=>x.setAttribute('aria-pressed',String(v==='stamp'&&x.dataset.stamp===stamp)))}
+  function setStamp(v){stamp=v;setTool('stamp')}
+  function newBlob(x,y,rx=35,ry=29,color=currentColor){const b={id:nextId++,x,y,rx,ry,color,phase:Math.random()*6.28,angle:0,dimple:null,marks:[],piece:null};blobs.push(b);selected=b.id;render();return b}
+  function split(b,start,end){const dx=end.x-start.x,dy=end.y-start.y;let cutAngle=Math.atan2(dy,dx)+Math.PI/2;if(Math.hypot(dx,dy)<8)cutAngle=Math.PI/2;const gap=4,nx=Math.cos(cutAngle),ny=Math.sin(cutAngle);blobs=blobs.filter(x=>x.id!==b.id);const first={...b,id:nextId++,x:b.x-nx*gap/2,y:b.y-ny*gap/2,rx:b.rx*.92,ry:b.ry*.96,angle:cutAngle,piece:'left',dimple:null,marks:[]};const second={...b,id:nextId++,x:b.x+nx*gap/2,y:b.y+ny*gap/2,rx:b.rx*.92,ry:b.ry*.96,angle:cutAngle,piece:'right',dimple:null,marks:[]};blobs.push(first,second);selected=second.id;render();}
+  colors.forEach(btn=>btn.addEventListener('click',()=>{currentColor=btn.dataset.color;colors.forEach(c=>c.setAttribute('aria-pressed',String(c===btn)));const b=blobs.find(x=>x.id===selected);if(b)b.color=currentColor;render()}));
+  tools.forEach(btn=>btn.addEventListener('click',()=>setTool(btn.dataset.tool)));
+  stamps.forEach(btn=>btn.addEventListener('click',()=>setStamp(btn.dataset.stamp)));
+  document.getElementById('new').addEventListener('click',()=>{blobs=[];newBlob(180,177,45,37,currentColor);document.getElementById('live').textContent='صلصال جديد'});
+  svg.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button'))return;e.preventDefault();const p=pos(e);svg.setPointerCapture(e.pointerId);let b=hit(p);
+    if(tool==='cut'){if(!b)return;selected=b.id;drag={mode:'cut',id:b.id,start:p,end:p};cutLine.setAttribute('d',`M ${p.x} ${p.y} L ${p.x} ${p.y}`);cutLine.setAttribute('stroke','#98697a');cutLine.setAttribute('stroke-width','5');render();return}
+    if(tool==='stamp'){
+      if(!b)b=newBlob(p.x,p.y,34,28,currentColor);selected=b.id;const q=localPoint(p.x,p.y,b);b.marks.push({kind:stamp,x:clamp(q.x/b.rx,-.5,.5),y:clamp(q.y/b.ry,-.5,.5),size:.58});render();return;
+    }
+    if(!b)b=newBlob(p.x,p.y,34,28,currentColor);selected=b.id;
+    drag={mode:tool,id:b.id,start:p,last:p,origin:{x:b.x,y:b.y,rx:b.rx,ry:b.ry,angle:b.angle},moved:false};
+    if(tool==='press'){const q=localPoint(p.x,p.y,b);b.dimple={x:clamp(q.x/b.rx,-.42,.42),y:clamp(q.y/b.ry,-.42,.42)}}
+    render();
+  });
+  svg.addEventListener('pointermove',e=>{
+    if(!drag)return;e.preventDefault();const p=pos(e);drag.end=p;
+    if(drag.mode==='cut'){cutLine.setAttribute('d',`M ${drag.start.x} ${drag.start.y} L ${p.x} ${p.y}`);return}
+    const b=blobs.find(x=>x.id===drag.id);if(!b)return;
+    const dx=p.x-drag.start.x,dy=p.y-drag.start.y,dist=Math.hypot(dx,dy);drag.last=p;
+    if(dist>5)drag.moved=true;
+    if(drag.mode==='press'&&drag.moved){b.x=clamp(drag.origin.x+dx*.72,28,332);b.y=clamp(drag.origin.y+dy*.72,28,332);b.angle=Math.atan2(dy,dx);b.rx=clamp(drag.origin.rx+Math.min(dist*.22,25),24,90);b.ry=clamp(drag.origin.ry*(1-Math.min(dist*.0035,.32)),20,65);b.dimple=null;}
+    if(drag.mode==='roll'&&drag.moved){const along=Math.abs(dx)+Math.abs(dy);b.rx=clamp(drag.origin.rx+Math.min(along*.18,35),25,95);b.ry=clamp(drag.origin.ry*(1-Math.min(along*.006,.38)),18,58);b.x=clamp(drag.origin.x+dx*.34,30,330);b.y=clamp(drag.origin.y+dy*.34,30,330);}
+    render();
+  });
+  function finish(e){if(!drag)return;const state=drag;drag=null;const p=state.end||state.start;
+    if(state.mode==='cut'){const b=blobs.find(x=>x.id===state.id);cutLine.setAttribute('d','');cutLine.setAttribute('stroke-width','0');if(b)split(b,state.start,p);return}
+    const b=blobs.find(x=>x.id===state.id);if(!b)return;
+    if(state.mode==='press'&&!state.moved){b.rx=Math.min(b.rx*1.08,78);b.ry=Math.min(b.ry*1.06,65);}
+    if(state.mode==='roll'&&!state.moved){b.rx=clamp(b.rx*1.17,28,95);b.ry=clamp(b.ry*.82,18,58);}
+    render();
+  }
+  svg.addEventListener('pointerup',finish);svg.addEventListener('pointercancel',finish);
+  render();
+})();
+</script>
 </body>
 </html>
