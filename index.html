@@ -4,37 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fff4f7">
+<meta name="referrer" content="no-referrer">
 <title>صلصال</title>
 <style>
 :root{color-scheme:light;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#58434a;background:#fff4f7}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
 body{height:100vh;height:100dvh;background:radial-gradient(ellipse at 50% -10%,#fff 0,#fff7f8 54%,#ffedf2 100%);-webkit-tap-highlight-color:transparent}
-main{width:min(100%,540px);height:100%;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) 12px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:stretch;gap:7px}
-header{height:34px;flex:0 0 34px;display:flex;align-items:center;justify-content:space-between;padding:0 2px}
-h1{margin:0;font-size:23px;line-height:1;font-weight:850;letter-spacing:-.04em;color:#654754}
+main{width:min(100%,540px);height:100%;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) 12px 0;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+header{height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:space-between;padding:0 2px}
+h1{margin:0;font-size:25px;line-height:1;font-weight:850;letter-spacing:-.04em;color:#654754}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:transform .12s ease,box-shadow .15s ease,background .15s ease}
 button:active{transform:scale(.95)}
-.new{height:40px;min-width:88px;padding:0 14px;border-radius:16px;background:linear-gradient(180deg,#f57b9d,#e9517c);color:#fff;box-shadow:0 4px 0 #d64470,0 7px 12px #e2769330;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:800}
-.new svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.palette{height:46px;flex:0 0 46px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
-.color{min-width:0;height:46px;border-radius:16px;background:#fff;border:2px solid #f4e5e8;display:grid;place-items:center;box-shadow:0 2px 5px #704e5610}
+.new{height:48px;min-width:108px;padding:0 15px;border-radius:17px;background:linear-gradient(180deg,#f57b9d,#e9517c);color:#fff;box-shadow:0 4px 0 #d64470,0 7px 12px #e2769330;display:flex;align-items:center;justify-content:center;gap:7px;font-size:16px;font-weight:850}
+.new svg{width:23px;height:23px;stroke:currentColor;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.palette{height:50px;flex:0 0 50px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.color{min-width:0;height:50px;border-radius:16px;background:#fff;border:2px solid #f4e5e8;display:grid;place-items:center;box-shadow:0 2px 5px #704e5610}
 .color[aria-pressed="true"]{border-color:#ec7a99;box-shadow:0 0 0 2px #ffdce6,0 3px 8px #cc71872a}
-.swatch{width:27px;height:27px;border-radius:50%;border:1px solid #00000010;box-shadow:inset 0 2px 2px #ffffff96,inset 0 -3px 5px #00000015,0 2px 2px #744a5018}
-.tools{height:54px;flex:0 0 54px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-.tool{border:1.5px solid #f0dfe4;border-radius:17px;background:linear-gradient(180deg,#fff,#fff9fa);box-shadow:0 3px 0 #f1e2e5;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:800;color:#71565f}
-.tool svg{width:28px;height:28px;flex:0 0 28px;overflow:visible}
+.swatch{width:30px;height:30px;border-radius:50%;border:1px solid #00000010;box-shadow:inset 0 2px 2px #ffffff96,inset 0 -3px 5px #00000015,0 2px 2px #744a5018}
+.tools{height:62px;flex:0 0 62px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.tool{border:1.5px solid #f0dfe4;border-radius:18px;background:linear-gradient(180deg,#fff,#fff9fa);box-shadow:0 3px 0 #f1e2e5;display:flex;align-items:center;justify-content:center;gap:7px;font-size:16px;font-weight:850;color:#71565f}
+.tool svg{width:32px;height:32px;flex:0 0 32px;overflow:visible}
 .tool[aria-pressed="true"]{background:linear-gradient(180deg,#fff7fa,#ffe8ef);border-color:#ed8da7;box-shadow:0 3px 0 #f3c2cf,0 0 0 1px #ffdce5;color:#a74263}
-.stamps{height:41px;flex:0 0 41px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.stamp{height:41px;border-radius:15px;border:1.5px solid #f1e1e5;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;color:#85636e;font-size:13px;font-weight:750;box-shadow:0 2px 0 #f4e8eb}
-.stamp svg{width:22px;height:22px;fill:#e87a99;stroke:#b84e70;stroke-width:1.2;stroke-linejoin:round}
+.stamps{height:46px;flex:0 0 46px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.stamp{height:46px;border-radius:16px;border:1.5px solid #f1e1e5;background:#fff;display:flex;align-items:center;justify-content:center;gap:7px;color:#85636e;font-size:14px;font-weight:800;box-shadow:0 2px 0 #f4e8eb}
+.stamp svg{width:24px;height:24px;fill:#e87a99;stroke:#b84e70;stroke-width:1.2;stroke-linejoin:round}
 .stamp[aria-pressed="true"]{border-color:#ed8da7;background:#fff2f6;box-shadow:0 2px 0 #f1c7d1,0 0 0 1px #ffe0e8}
-.tray-wrap{width:min(100%,50dvh,520px);aspect-ratio:1;flex:0 1 auto;min-height:210px;max-height:calc(100% - 242px);align-self:center;position:relative;touch-action:none;filter:drop-shadow(0 7px 10px #79525c20)}
-#tray{display:block;width:100%;height:100%;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none}
+.tray-wrap{width:100%;flex:1 1 auto;min-height:0;max-height:none;align-self:stretch;position:relative;touch-action:none;overflow:hidden;border-radius:30px 30px 0 0;background:linear-gradient(115deg,#9f704a,#d2a277 18%,#ba895d 39%,#e0b789 61%,#bb8758 80%,#d7a879);box-shadow:0 -3px 0 #fff5e8,0 0 0 1px #a26e4e,0 -10px 24px #6e463333}
+.tray-wrap:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 52px,#875a3830 53px,#fff2 55px,transparent 58px),linear-gradient(90deg,#fff1,transparent 25%,#704b2b16 52%,transparent 72%,#fff2)}
+#threeCanvas{position:absolute;inset:0;z-index:2;display:none;width:100%;height:100%;touch-action:none;outline:none}
+#tray{position:absolute;inset:0;z-index:1;display:block;width:100%;height:100%;overflow:visible;touch-action:none;user-select:none;-webkit-user-select:none}
 #pieces{pointer-events:none}
 #cutLine{pointer-events:none;stroke-linecap:round;stroke-linejoin:round}
-@media(max-height:700px){main{gap:5px;padding-top:6px;padding-bottom:6px}.tray-wrap{width:min(100%,43dvh,520px);min-height:190px;max-height:calc(100% - 225px)}header{height:31px;flex-basis:31px}h1{font-size:21px}.palette,.color{height:42px;flex-basis:42px}.tools{height:49px;flex-basis:49px}.stamps,.stamp{height:37px;flex-basis:37px}}
-@media(min-width:700px){main{padding-left:20px;padding-right:20px;gap:9px}.tray-wrap{width:min(100%,52dvh,460px);max-height:calc(100% - 255px)}}
+@media(max-height:700px){main{gap:5px;padding-top:6px}.new{height:44px;min-width:100px}.palette{height:46px;flex-basis:46px}.color{height:46px}.tools{height:56px;flex-basis:56px}.tool{font-size:15px}.tool svg{width:29px;height:29px;flex-basis:29px}.stamps,.stamp{height:42px;flex-basis:42px}}
+@media(min-width:700px){main{padding-left:20px;padding-right:20px;gap:8px}.tray-wrap{width:100%;align-self:stretch}}
 </style>
 </head>
 <body>
@@ -80,13 +83,14 @@ button:active{transform:scale(.95)}
 <button class="stamp" type="button" data-stamp="flower" aria-pressed="false"><svg viewBox="0 0 32 32" aria-hidden="true"><g><ellipse cx="16" cy="7" rx="4" ry="6"/><ellipse cx="16" cy="25" rx="4" ry="6"/><ellipse cx="7" cy="16" rx="6" ry="4"/><ellipse cx="25" cy="16" rx="6" ry="4"/><circle cx="16" cy="16" r="4" fill="#ffd467" stroke="#bf8a38"/></g></svg><span>زهرة</span></button>
 </div>
 <div class="tray-wrap" id="trayWrap">
-<svg id="tray" viewBox="0 0 360 360" role="img" aria-label="طبق الصلصال">
-<ellipse cx="180" cy="185" rx="173" ry="169" fill="url(#rim)" stroke="#d9b5a4" stroke-width="2"/>
-<ellipse cx="180" cy="178" rx="160" ry="156" fill="url(#dish)" stroke="#fffaf7" stroke-width="3"/>
-<ellipse cx="180" cy="178" rx="147" ry="143" fill="none" stroke="#e7cbbb" stroke-width="2" opacity=".7"/>
-<ellipse cx="180" cy="178" rx="139" ry="135" fill="none" stroke="#fffaf2" stroke-width="2" opacity=".9"/>
-<path d="M76 105c23-31 57-49 94-51" fill="none" stroke="#fff" stroke-width="7" opacity=".4" stroke-linecap="round"/>
-<circle cx="69" cy="180" r="2.2" fill="#d6b5a6" opacity=".35"/><circle cx="291" cy="180" r="2.2" fill="#d6b5a6" opacity=".35"/><circle cx="180" cy="42" r="2" fill="#fff" opacity=".8"/><circle cx="180" cy="315" r="2" fill="#d6b5a6" opacity=".35"/>
+<canvas id="threeCanvas" aria-label="لعبة الصلصال ثلاثية الأبعاد"></canvas>
+<svg id="tray" viewBox="0 0 360 560" preserveAspectRatio="none" role="img" aria-label="طبق الصلصال">
+<ellipse cx="180" cy="280" rx="176" ry="274" fill="url(#rim)" stroke="#d9b5a4" stroke-width="2"/>
+<ellipse cx="180" cy="278" rx="162" ry="259" fill="url(#dish)" stroke="#fffaf7" stroke-width="3"/>
+<ellipse cx="180" cy="278" rx="149" ry="245" fill="none" stroke="#e7cbbb" stroke-width="2" opacity=".7"/>
+<ellipse cx="180" cy="278" rx="141" ry="237" fill="none" stroke="#fffaf2" stroke-width="2" opacity=".9"/>
+<path d="M55 148c25-56 74-87 127-91" fill="none" stroke="#fff" stroke-width="7" opacity=".4" stroke-linecap="round"/>
+<circle cx="46" cy="280" r="2.2" fill="#d6b5a6" opacity=".35"/><circle cx="314" cy="280" r="2.2" fill="#d6b5a6" opacity=".35"/><circle cx="180" cy="22" r="2" fill="#fff" opacity=".8"/><circle cx="180" cy="538" r="2" fill="#d6b5a6" opacity=".35"/>
 <g id="pieces"></g>
 <path id="cutLine" d="" fill="none" stroke="#fff" stroke-width="0"/>
 </svg>
@@ -105,12 +109,16 @@ button:active{transform:scale(.95)}
   let tool = 'press';
   let stamp = 'star';
   let selected = 1;
-  let nextId = 2;
+  let nextId = 4;
   let drag = null;
-  let blobs = [{id:1,x:180,y:177,rx:45,ry:37,color:'pink',phase:.3,angle:-.12,dimple:null,marks:[],piece:null}];
+  let blobs = [
+    {id:1,x:104,y:224,rx:43,ry:36,color:'pink',phase:.3,angle:-.12,dimple:null,marks:[],piece:null},
+    {id:2,x:256,y:224,rx:43,ry:36,color:'yellow',phase:1.7,angle:.08,dimple:null,marks:[],piece:null},
+    {id:3,x:180,y:332,rx:43,ry:36,color:'blue',phase:3.1,angle:-.05,dimple:null,marks:[],piece:null}
+  ];
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
   const colorFill=(c)=>`url(#clay-${c})`;
-  function pos(e){const r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)*360/r.width,y:(e.clientY-r.top)*360/r.height}}
+  function pos(e){const r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)*360/r.width,y:(e.clientY-r.top)*560/r.height}}
   function localPoint(x,y,b){const a=-(b.angle||0),dx=x-b.x,dy=y-b.y;return{x:dx*Math.cos(a)-dy*Math.sin(a),y:dx*Math.sin(a)+dy*Math.cos(a)}}
   function blobD(b){
     const pts=[],n=16;
@@ -144,7 +152,7 @@ button:active{transform:scale(.95)}
   colors.forEach(btn=>btn.addEventListener('click',()=>{currentColor=btn.dataset.color;colors.forEach(c=>c.setAttribute('aria-pressed',String(c===btn)));const b=blobs.find(x=>x.id===selected);if(b)b.color=currentColor;render()}));
   tools.forEach(btn=>btn.addEventListener('click',()=>setTool(btn.dataset.tool)));
   stamps.forEach(btn=>btn.addEventListener('click',()=>setStamp(btn.dataset.stamp)));
-  document.getElementById('new').addEventListener('click',()=>{blobs=[];newBlob(180,177,45,37,currentColor);document.getElementById('live').textContent='صلصال جديد'});
+  document.getElementById('new').addEventListener('click',()=>{blobs=[{id:nextId++,x:104,y:224,rx:43,ry:36,color:'pink',phase:Math.random()*6.28,angle:0,dimple:null,marks:[],piece:null},{id:nextId++,x:256,y:224,rx:43,ry:36,color:'yellow',phase:Math.random()*6.28,angle:0,dimple:null,marks:[],piece:null},{id:nextId++,x:180,y:332,rx:43,ry:36,color:'blue',phase:Math.random()*6.28,angle:0,dimple:null,marks:[],piece:null}];selected=blobs[0].id;currentColor='pink';colors.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.color==='pink')));setTool('press');render();document.getElementById('live').textContent='صلصال جديد'});
   svg.addEventListener('pointerdown',e=>{
     if(e.target.closest('button'))return;e.preventDefault();const p=pos(e);svg.setPointerCapture(e.pointerId);let b=hit(p);
     if(tool==='cut'){if(!b)return;selected=b.id;drag={mode:'cut',id:b.id,start:p,end:p};cutLine.setAttribute('d',`M ${p.x} ${p.y} L ${p.x} ${p.y}`);cutLine.setAttribute('stroke','#98697a');cutLine.setAttribute('stroke-width','5');render();return}
@@ -162,8 +170,8 @@ button:active{transform:scale(.95)}
     const b=blobs.find(x=>x.id===drag.id);if(!b)return;
     const dx=p.x-drag.start.x,dy=p.y-drag.start.y,dist=Math.hypot(dx,dy);drag.last=p;
     if(dist>5)drag.moved=true;
-    if(drag.mode==='press'&&drag.moved){b.x=clamp(drag.origin.x+dx*.72,28,332);b.y=clamp(drag.origin.y+dy*.72,28,332);b.angle=Math.atan2(dy,dx);b.rx=clamp(drag.origin.rx+Math.min(dist*.22,25),24,90);b.ry=clamp(drag.origin.ry*(1-Math.min(dist*.0035,.32)),20,65);b.dimple=null;}
-    if(drag.mode==='roll'&&drag.moved){const along=Math.abs(dx)+Math.abs(dy);b.rx=clamp(drag.origin.rx+Math.min(along*.18,35),25,95);b.ry=clamp(drag.origin.ry*(1-Math.min(along*.006,.38)),18,58);b.x=clamp(drag.origin.x+dx*.34,30,330);b.y=clamp(drag.origin.y+dy*.34,30,330);}
+    if(drag.mode==='press'&&drag.moved){b.x=clamp(drag.origin.x+dx*.72,28,332);b.y=clamp(drag.origin.y+dy*.72,28,532);b.angle=Math.atan2(dy,dx);b.rx=clamp(drag.origin.rx+Math.min(dist*.22,25),24,90);b.ry=clamp(drag.origin.ry*(1-Math.min(dist*.0035,.32)),20,65);b.dimple=null;}
+    if(drag.mode==='roll'&&drag.moved){const along=Math.abs(dx)+Math.abs(dy);b.rx=clamp(drag.origin.rx+Math.min(along*.18,35),25,95);b.ry=clamp(drag.origin.ry*(1-Math.min(along*.006,.38)),18,58);b.x=clamp(drag.origin.x+dx*.34,30,330);b.y=clamp(drag.origin.y+dy*.34,30,530);}
     render();
   });
   function finish(e){if(!drag)return;const state=drag;drag=null;const p=state.end||state.start;
@@ -177,5 +185,185 @@ button:active{transform:scale(.95)}
   render();
 })();
 </script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" integrity="sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O" crossorigin="anonymous" referrerpolicy="no-referrer" onerror="document.documentElement.dataset.threeLoad='failed'"></script>
+<script>
+(() => {
+  const THREE = window.THREE;
+  const canvas = document.getElementById('threeCanvas');
+  const fallback = document.getElementById('tray');
+  const area = document.getElementById('trayWrap');
+  if (!THREE || !canvas || !fallback || !area) return;
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+  } catch (_) { return; }
+
+  const palette = {pink:'#f46d96',yellow:'#ffc648',blue:'#52c3e3',green:'#6bc77b',purple:'#a77be0',orange:'#fb9857'};
+  const h = 18;
+  const dims = area.getBoundingClientRect();
+  const firstAspect = Math.max(.45,dims.width/Math.max(1,dims.height));
+  const firstW = h*firstAspect;
+  const scene = new THREE.Scene();
+  scene.background = null;
+  const camera = new THREE.OrthographicCamera(-firstW/2,firstW/2,h/2,-h/2,.1,80);
+  camera.position.set(0,-1.8,26);
+  camera.up.set(0,1,0);
+  camera.lookAt(0,0,0);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.4));
+  renderer.setSize(dims.width,dims.height,false);
+  renderer.setClearColor(0x000000,0);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.02;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.localClippingEnabled = true;
+
+  const ambient = new THREE.HemisphereLight(0xfff4e8,0x72523d,.78);
+  scene.add(ambient);
+  const fill = new THREE.AmbientLight(0xffffff,.20);
+  scene.add(fill);
+  const keyLight = new THREE.DirectionalLight(0xfff1df,2.35);
+  keyLight.position.set(-7,8,15);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(1024,1024);
+  keyLight.shadow.camera.near = 1;
+  keyLight.shadow.camera.far = 42;
+  keyLight.shadow.camera.left = -firstW/2-1;
+  keyLight.shadow.camera.right = firstW/2+1;
+  keyLight.shadow.camera.top = h/2+1;
+  keyLight.shadow.camera.bottom = -h/2-1;
+  keyLight.shadow.bias = -0.00045;
+  keyLight.shadow.normalBias = .025;
+  keyLight.shadow.radius = 4;
+  scene.add(keyLight);
+
+  function woodTexture(){
+    const c=document.createElement('canvas');c.width=512;c.height=512;
+    const x=c.getContext('2d');
+    const g=x.createLinearGradient(0,0,512,0);
+    g.addColorStop(0,'#b98454');g.addColorStop(.28,'#d5a574');g.addColorStop(.55,'#bd895b');g.addColorStop(.78,'#d9ae7d');g.addColorStop(1,'#a97649');
+    x.fillStyle=g;x.fillRect(0,0,512,512);
+    let seed=19;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+    for(let i=0;i<105;i++){const y=rand()*512;x.beginPath();x.moveTo(0,y);x.bezierCurveTo(120,y+(rand()-.5)*7,360,y+(rand()-.5)*8,512,y+(rand()-.5)*5);x.strokeStyle=`rgba(${rand()>.5?'255,235,205':'85,49,20'},${.018+rand()*.035})`;x.lineWidth=.8+rand()*1.5;x.stroke()}
+    for(let i=0;i<8;i++){const y=rand()*512,xx=rand()*512;x.beginPath();x.ellipse(xx,y,8+rand()*18,2+rand()*4,rand()*1.3,0,Math.PI*2);x.strokeStyle='rgba(94,57,28,.12)';x.lineWidth=1;x.stroke()}
+    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.RepeatWrapping;t.center.set(.5,.5);t.rotation=Math.PI/2;t.anisotropy=4;return t;
+  }
+  function grainTexture(){
+    const c=document.createElement('canvas');c.width=128;c.height=128;
+    const x=c.getContext('2d');x.fillStyle='rgb(128,128,128)';x.fillRect(0,0,128,128);
+    let seed=31;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+    for(let i=0;i<6500;i++){const v=rand()>.5?255:0;x.fillStyle=`rgba(${v},${v},${v},${.035+rand()*.11})`;const s=rand()*1.5;x.fillRect(rand()*128,rand()*128,s,s)}
+    const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);return t;
+  }
+  function plateTexture(){
+    const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');
+    const g=x.createRadialGradient(95,75,10,128,128,185);g.addColorStop(0,'#fffaf2');g.addColorStop(.65,'#f2e4d7');g.addColorStop(1,'#dfc8b6');x.fillStyle=g;x.fillRect(0,0,256,256);
+    x.strokeStyle='rgba(255,255,255,.22)';for(let r=64;r<180;r+=18){x.beginPath();x.arc(128,128,r,0,Math.PI*2);x.stroke()}
+    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+  }
+  const woodMap=woodTexture(), grainMap=grainTexture(), dishMap=plateTexture();
+  const boardGroup=new THREE.Group();scene.add(boardGroup);
+  const boardShape=new THREE.Shape();
+  const bw=firstW-.12,bh=h-.12,cr=.78;
+  boardShape.moveTo(-bw/2+cr,-bh/2);boardShape.lineTo(bw/2-cr,-bh/2);boardShape.quadraticCurveTo(bw/2,-bh/2,bw/2,-bh/2+cr);boardShape.lineTo(bw/2,bh/2-cr);boardShape.quadraticCurveTo(bw/2,bh/2,bw/2-cr,bh/2);boardShape.lineTo(-bw/2+cr,bh/2);boardShape.quadraticCurveTo(-bw/2,bh/2,-bw/2,bh/2-cr);boardShape.lineTo(-bw/2,-bh/2+cr);boardShape.quadraticCurveTo(-bw/2,-bh/2,-bw/2+cr,-bh/2);
+  const boardGeo=new THREE.ExtrudeGeometry(boardShape,{depth:.28,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.055,bevelThickness:.06,curveSegments:8});
+  boardGeo.translate(0,0,-.38);
+  const boardMat=new THREE.MeshStandardMaterial({map:woodMap,roughness:.92,metalness:0});
+  const board=new THREE.Mesh(boardGeo,boardMat);board.castShadow=true;board.receiveShadow=true;boardGroup.add(board);
+
+  const plateGroup=new THREE.Group();scene.add(plateGroup);
+  const rx=firstW*.47, ry=h*.465;
+  const rimMat=new THREE.MeshPhysicalMaterial({color:'#e8d3c3',roughness:.48,metalness:.02,clearcoat:.16,clearcoatRoughness:.7});
+  const baseGeo=new THREE.CylinderGeometry(1,.98,.32,96,1,false);baseGeo.rotateX(Math.PI/2);
+  const plateBase=new THREE.Mesh(baseGeo,rimMat);plateBase.scale.set(rx,ry,1);plateBase.position.z=.08;plateBase.castShadow=true;plateBase.receiveShadow=true;plateGroup.add(plateBase);
+  const dishMat=new THREE.MeshStandardMaterial({map:dishMap,roughness:.64,metalness:.01});
+  const dish=new THREE.Mesh(new THREE.CircleGeometry(1,96),dishMat);dish.scale.set(rx*.945,ry*.945,1);dish.position.z=.245;dish.receiveShadow=true;plateGroup.add(dish);
+  const outerRim=new THREE.Mesh(new THREE.TorusGeometry(1,.105,18,96),new THREE.MeshPhysicalMaterial({color:'#fff7ee',roughness:.42,metalness:.01,clearcoat:.2,clearcoatRoughness:.65}));outerRim.scale.set(rx*.965,ry*.965,1);outerRim.position.z=.285;outerRim.castShadow=true;outerRim.receiveShadow=true;plateGroup.add(outerRim);
+  const innerRim=new THREE.Mesh(new THREE.TorusGeometry(1,.028,12,96),new THREE.MeshStandardMaterial({color:'#cfb29e',roughness:.7}));innerRim.scale.set(rx*.88,ry*.88,1);innerRim.position.z=.255;plateGroup.add(innerRim);
+  const toolStage=new THREE.Group();toolStage.position.set(0,-h*.43,.20);scene.add(toolStage);
+  const propWood=new THREE.MeshStandardMaterial({map:woodMap,color:'#fff4e7',roughness:.78,metalness:0}),propSteel=new THREE.MeshStandardMaterial({color:'#c8d7de',roughness:.34,metalness:.52}),propSkin=new THREE.MeshStandardMaterial({color:'#f5c6ac',roughness:.88,metalness:0}),stampFaceMat=new THREE.MeshStandardMaterial({color:'#e98ca7',roughness:.82,side:THREE.DoubleSide});
+  function markTool(o){o.traverse(v=>{if(v.isMesh){v.castShadow=true;v.receiveShadow=true}});return o}
+  const toolModels={};
+  toolModels.roll=new THREE.Group();
+  const rollerCore=new THREE.Mesh(new THREE.CylinderGeometry(.15,.15,2.25,28),propWood);rollerCore.rotation.z=Math.PI/2;rollerCore.position.z=.22;toolModels.roll.add(rollerCore);
+  for(const x of [-1.38,1.38]){const hdl=new THREE.Mesh(new THREE.CylinderGeometry(.085,.115,.48,18),propWood);hdl.rotation.z=Math.PI/2;hdl.position.set(x,0,.22);toolModels.roll.add(hdl)}
+  toolModels.cut=new THREE.Group();
+  const bladeShape=new THREE.Shape();bladeShape.moveTo(-1,-.11);bladeShape.lineTo(.48,-.1);bladeShape.lineTo(.84,0);bladeShape.lineTo(.48,.1);bladeShape.lineTo(-1,.11);bladeShape.closePath();
+  const blade=new THREE.Mesh(new THREE.ExtrudeGeometry(bladeShape,{depth:.055,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.025,bevelThickness:.018}),propSteel);blade.position.z=.24;toolModels.cut.add(blade);
+  const knifeHandle=new THREE.Mesh(new THREE.CylinderGeometry(.13,.16,.72,18),propWood);knifeHandle.rotation.z=Math.PI/2;knifeHandle.position.set(1.14,0,.24);toolModels.cut.add(knifeHandle);
+  toolModels.press=new THREE.Group();
+  const fingerStem=new THREE.Mesh(new THREE.CylinderGeometry(.17,.20,.92,24),propSkin);fingerStem.position.set(0,-.12,.34);toolModels.press.add(fingerStem);
+  const fingertip=new THREE.Mesh(new THREE.SphereGeometry(.22,24,18),propSkin);fingertip.position.set(0,.37,.34);toolModels.press.add(fingertip);
+  const nail=new THREE.Mesh(new THREE.SphereGeometry(.105,18,12),new THREE.MeshStandardMaterial({color:'#f7d8ca',roughness:.72}));nail.scale.set(1,.55,.42);nail.position.set(0,.39,.53);toolModels.press.add(nail);
+  toolModels.stamp=new THREE.Group();
+  const stampHandle=new THREE.Mesh(new THREE.CylinderGeometry(.11,.15,.58,18),propWood);stampHandle.position.set(0,.4,.22);toolModels.stamp.add(stampHandle);
+  const stampBase=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.16,32),propWood);stampBase.rotation.x=Math.PI/2;stampBase.position.set(0,-.12,.22);toolModels.stamp.add(stampBase);
+  const stampShape3d=new THREE.Shape();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2===0?.25:.12,x=Math.cos(a)*r,y=Math.sin(a)*r;i===0?stampShape3d.moveTo(x,y):stampShape3d.lineTo(x,y)}stampShape3d.closePath();const stampFace=new THREE.Mesh(new THREE.ShapeGeometry(stampShape3d),stampFaceMat);stampFace.position.set(0,-.12,.305);toolModels.stamp.add(stampFace);
+  Object.values(toolModels).forEach(g=>{markTool(g);toolStage.add(g);g.visible=false});
+  function showToolModel(name){Object.entries(toolModels).forEach(([key,g])=>g.visible=key===name)}
+
+  const bump=grainTexture();
+  const blobGeoBase=new THREE.SphereGeometry(1,40,28);
+  const tools=[...document.querySelectorAll('.tool')],colors=[...document.querySelectorAll('.color')],stampBtns=[...document.querySelectorAll('.stamp')];
+  let currentColor='pink',activeTool='press',activeStamp='star',selected=null,nextBlobId=1,drag=null;
+  let blobs=[];
+  const clayMats={};
+  function clayMaterial(name){if(!clayMats[name])clayMats[name]=new THREE.MeshStandardMaterial({color:palette[name],roughness:.87,metalness:0,bumpMap:bump,bumpScale:.028});return clayMats[name].clone()}
+  function deform(b){
+    const g=b.mesh.geometry,pos=g.attributes.position,base=b.base;const dir=b.dentDir||new THREE.Vector3(0,0,1);
+    for(let i=0;i<pos.count;i++){const k=i*3,x=base[k],y=base[k+1],z=base[k+2],len=Math.sqrt(x*x+y*y+z*z)||1,nx=x/len,ny=y/len,nz=z/len;const dot=Math.max(0,nx*dir.x+ny*dir.y+nz*dir.z);const dent=b.dent*Math.pow(dot,18);const texture=.009*Math.sin(nx*13.1+ny*7.7+b.phase)*Math.cos(nz*11.2-ny*4.1+b.phase*.6);const r=1+texture-dent;pos.setXYZ(i,nx*r,ny*r,nz*r)}
+    pos.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();
+  }
+  function makeBall(x,y,name,scale=1){
+    const geom=blobGeoBase.clone();const material=clayMaterial(name);const mesh=new THREE.Mesh(geom,material);mesh.position.set(x,y,1.17);mesh.scale.set(1.08*scale,1.0*scale,.92*scale);mesh.castShadow=true;mesh.receiveShadow=true;scene.add(mesh);
+    const b={id:nextBlobId++,x,y,color:name,mesh,base:geom.attributes.position.array.slice(),phase:Math.random()*6.28,dent:0,dentDir:new THREE.Vector3(0,0,1),marks:[],clipPlane:null};mesh.userData.clay=b;blobs.push(b);return b;
+  }
+  function disposeObject(o){if(!o)return;scene.remove(o);o.traverse(v=>{if(v.geometry)v.geometry.dispose();if(v.material){const ms=Array.isArray(v.material)?v.material:[v.material];ms.forEach(m=>{if(m.map&&m.map!==woodMap&&m.map!==dishMap&&m.map!==bump)m.map.dispose();m.dispose()})}})}
+  function clearBlobs(){for(const b of blobs){disposeObject(b.mesh);if(b.cap)disposeObject(b.cap)}blobs=[];selected=null}
+  function resetGame(){clearBlobs();nextBlobId=1;currentColor='pink';activeTool='press';activeStamp='star';colors.forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.color==='pink')));tools.forEach(t=>t.setAttribute('aria-pressed',String(t.dataset.tool==='press')));stampBtns.forEach(s=>s.setAttribute('aria-pressed','false'));selected=makeBall(-1.75,1.45,'pink');makeBall(1.75,1.45,'yellow');makeBall(0,-1.35,'blue');showToolModel('press')}
+  function resize(){const r=area.getBoundingClientRect();if(!r.width||!r.height)return;const aspect=r.width/r.height;renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.4));renderer.setSize(r.width,r.height,false);camera.left=-h*aspect/2;camera.right=h*aspect/2;camera.top=h/2;camera.bottom=-h/2;camera.updateProjectionMatrix();boardGroup.scale.x=aspect/firstAspect;plateGroup.scale.x=aspect/firstAspect;toolStage.scale.x=aspect/firstAspect;keyLight.shadow.camera.left=-h*aspect/2-1;keyLight.shadow.camera.right=h*aspect/2+1;keyLight.shadow.camera.updateProjectionMatrix()}
+  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2(),upAxis=new THREE.Vector3(0,0,1),workPlane=new THREE.Plane(upAxis.clone(),-.245);
+  function cast(e){const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera)}
+  function planeHit(z){const p=new THREE.Plane(upAxis.clone(),-z);return raycaster.ray.intersectPlane(p,new THREE.Vector3())}
+  function findHit(){const hit=raycaster.intersectObjects(blobs.map(b=>b.mesh),false)[0];return hit?{hit,b:hit.object.userData.clay}:null}
+  function stampShape(kind){const s=new THREE.Shape();if(kind==='star'){for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2===0?.58:.27,x=Math.cos(a)*r,y=Math.sin(a)*r;i===0?s.moveTo(x,y):s.lineTo(x,y)}s.closePath()}else if(kind==='heart'){s.moveTo(0,-.52);s.bezierCurveTo(-.82,-.02,-.65,.72,0,.34);s.bezierCurveTo(.65,.72,.82,-.02,0,-.52)}else{const n=60;for(let i=0;i<n;i++){const a=i*Math.PI*2/n,r=.42+.13*Math.cos(6*a),x=Math.cos(a)*r,y=Math.sin(a)*r;i===0?s.moveTo(x,y):s.lineTo(x,y)}s.closePath()}return new THREE.ShapeGeometry(s,10)}
+  function imprint(b,hit,kind){const local=b.mesh.worldToLocal(hit.point.clone()),normal=hit.face.normal.clone().normalize();const group=new THREE.Group();group.position.copy(local).addScaledVector(normal,.014);group.quaternion.setFromUnitVectors(upAxis,normal);const col=new THREE.Color(palette[b.color]).multiplyScalar(.67);const mat=new THREE.MeshStandardMaterial({color:col,roughness:.96,metalness:0,side:THREE.DoubleSide,transparent:true,opacity:.78,depthWrite:false});const mesh=new THREE.Mesh(stampShape(kind),mat);mesh.scale.setScalar(.68);mesh.position.z=.005;group.add(mesh);b.mesh.add(group);b.marks.push(group)}
+  function splitBall(b,start,end){const dx=end.x-start.x,dy=end.y-start.y,angle=Math.hypot(dx,dy)<8?0:Math.atan2(-dy,dx)+Math.PI/2,normal=new THREE.Vector3(Math.cos(angle),Math.sin(angle),0).normalize(),rot=b.mesh.rotation.z,scale=b.mesh.scale.clone(),center=b.mesh.position.clone(),gap=.12;disposeObject(b.mesh);if(b.cap)disposeObject(b.cap);blobs=blobs.filter(v=>v!==b);for(const side of [1,-1]){const pos=center.clone().addScaledVector(normal,side*gap/2),cutNormal=normal.clone().multiplyScalar(side),plane=new THREE.Plane(cutNormal,-cutNormal.dot(pos)),geo=blobGeoBase.clone(),mat=clayMaterial(b.color);mat.clippingPlanes=[plane];mat.clipShadows=true;mat.side=THREE.DoubleSide;const mesh=new THREE.Mesh(geo,mat);mesh.position.copy(pos);mesh.scale.copy(scale);mesh.rotation.z=rot;mesh.castShadow=true;mesh.receiveShadow=true;const part={id:nextBlobId++,x:pos.x,y:pos.y,color:b.color,mesh,base:geo.attributes.position.array.slice(),phase:Math.random()*6.28,dent:0,dentDir:upAxis.clone(),marks:[],cap:null};mesh.userData.clay=part;scene.add(mesh);blobs.push(part);const capMat=new THREE.MeshStandardMaterial({color:new THREE.Color(palette[b.color]).multiplyScalar(.72),roughness:.95,side:THREE.DoubleSide}),cap=new THREE.Mesh(new THREE.CircleGeometry(1,36),capMat);cap.position.copy(pos).addScaledVector(cutNormal,.012);cap.quaternion.setFromUnitVectors(upAxis.clone(),cutNormal);cap.scale.set(Math.min(scale.x,scale.y)*.88,Math.min(scale.x,scale.y)*.88,1);cap.castShadow=true;scene.add(cap);part.cap=cap}selected=blobs[blobs.length-1]}
+  const initWorldWidth=firstW;const initialRx=rx,initialRy=ry;
+  function addAtPoint(p){const limX=initialRx-1.25,limY=initialRy-1.25;return makeBall(THREE.MathUtils.clamp(p.x,-limX,limX),THREE.MathUtils.clamp(p.y,-limY,limY),currentColor,.92)}
+  canvas.addEventListener('pointerdown',e=>{e.preventDefault();canvas.setPointerCapture(e.pointerId);cast(e);const found=findHit();let b=found&&found.b;
+    if(activeTool==='cut'){if(!b)return;selected=b;drag={mode:'cut',b,start:{x:e.clientX,y:e.clientY},end:{x:e.clientX,y:e.clientY}};return}
+    if(activeTool==='stamp'){if(!b){const p=planeHit(.245);if(!p)return;b=addAtPoint(p);const fake={point:new THREE.Vector3(b.mesh.position.x,b.mesh.position.y,b.mesh.position.z),face:{normal:upAxis.clone()}};imprint(b,fake,activeStamp)}else imprint(b,found.hit,activeStamp);selected=b;return}
+    if(!b){const p=planeHit(.245);if(!p)return;b=addAtPoint(p)}
+    selected=b;const planePoint=planeHit(b.mesh.position.z)||b.mesh.position.clone();const offset=b.mesh.position.clone().sub(planePoint);drag={mode:activeTool,b,start:{x:e.clientX,y:e.clientY},end:{x:e.clientX,y:e.clientY},origin:b.mesh.position.clone(),offset,startScale:b.mesh.scale.clone(),moved:false};
+    if(activeTool==='press'&&found){b.dentDir=found.hit.face.normal.clone().normalize();b.dent=.19;deform(b)}
+  });
+  canvas.addEventListener('pointermove',e=>{if(!drag)return;e.preventDefault();cast(e);drag.end={x:e.clientX,y:e.clientY};const dx=e.clientX-drag.start.x,dy=e.clientY-drag.start.y,dist=Math.hypot(dx,dy);if(drag.mode==='cut')return;if(dist>5)drag.moved=true;const b=drag.b;if(!b||!b.mesh.parent)return;
+    if(drag.mode==='press'&&drag.moved){b.dent=0;deform(b);const p=planeHit(drag.origin.z);if(p){b.mesh.position.copy(p.add(drag.offset));b.mesh.position.x=THREE.MathUtils.clamp(b.mesh.position.x,-initialRx+1.1,initialRx-1.1);b.mesh.position.y=THREE.MathUtils.clamp(b.mesh.position.y,-initialRy+1.1,initialRy-1.1)}const d=dist/Math.max(1,canvas.clientWidth)*h;b.mesh.scale.x=THREE.MathUtils.clamp(drag.startScale.x+d*.65,.82,1.9);b.mesh.scale.y=THREE.MathUtils.clamp(drag.startScale.y-d*.22,.68,1.18);b.mesh.rotation.z=Math.atan2(-dy,dx)*.65}
+    if(drag.mode==='roll'){const d=dist/Math.max(1,canvas.clientWidth)*h;b.mesh.scale.x=THREE.MathUtils.clamp(drag.startScale.x+d*.48,.9,2.1);b.mesh.scale.y=THREE.MathUtils.clamp(drag.startScale.y-d*.26,.62,1.12);if(drag.moved){const p=planeHit(drag.origin.z);if(p)b.mesh.position.copy(p.add(drag.offset))}}
+  });
+  function finish(e){if(!drag)return;const s=drag;drag=null;if(s.mode==='cut'){cast(e);splitBall(s.b,s.start,s.end||{x:e.clientX,y:e.clientY});return}if(!s.moved&&s.mode==='roll'){s.b.mesh.scale.x=Math.min(s.b.mesh.scale.x*1.15,2.0);s.b.mesh.scale.y=Math.max(s.b.mesh.scale.y*.84,.65)}if(!s.moved&&s.mode==='press'){s.b.mesh.scale.multiplyScalar(1.035);deform(s.b)}}
+  canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);
+  colors.forEach(btn=>btn.addEventListener('click',()=>{currentColor=btn.dataset.color;const b=selected;if(b){b.color=currentColor;b.mesh.material.color.set(palette[currentColor])}}));
+  tools.forEach(btn=>btn.addEventListener('click',()=>{activeTool=btn.dataset.tool;showToolModel(activeTool)}));
+  stampBtns.forEach(btn=>btn.addEventListener('click',()=>{activeStamp=btn.dataset.stamp;activeTool='stamp';showToolModel('stamp')}));
+  document.getElementById('new').addEventListener('click',resetGame);
+  let running=true;
+  function animate(){if(!running)return;renderer.render(scene,camera)}
+  function fallbackMode(){running=false;canvas.style.display='none';fallback.style.display='block'}
+  try{
+    resize();
+    resetGame();
+    renderer.render(scene,camera);
+    canvas.style.display='block';fallback.style.display='none';
+    renderer.setAnimationLoop(animate);
+    window.addEventListener('resize',resize,{passive:true});
+    document.addEventListener('visibilitychange',()=>{running=!document.hidden;if(running)renderer.setAnimationLoop(animate);else renderer.setAnimationLoop(null)});
+    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallbackMode()});
+  }catch(_){fallbackMode()}
+})();
+</script>
+
 </body>
 </html>
